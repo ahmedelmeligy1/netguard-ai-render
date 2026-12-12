@@ -9,6 +9,9 @@
 # The port comes from the PORT environment variable that hosts such as Render set for you
 # (Render's default is 10000). Without PORT the app falls back to 5080, so a plain
 # `docker run -p 5080:5080` behaves exactly as before.
+#
+# Hugging Face Spaces: the Space's README.md declares `app_port: 5080`, which is the port
+# below, and Spaces runs the container as user ID 1000 - hence the writable /data below.
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
@@ -30,9 +33,12 @@ COPY src/NetGuard.Web/model.json ./model.json
 ENV Database__Provider=Sqlite \
     Database__SqlitePath=/data/netguard.db \
     Scan__NmapPath=/usr/bin/nmap \
-    DOTNET_RUNNING_IN_CONTAINER=true
+    DOTNET_RUNNING_IN_CONTAINER=true \
+    HOME=/tmp
 
 # The SQLite file lives here, so the scan history survives a container restart.
+# Spaces runs the container as user ID 1000, which must be able to write the database.
+RUN mkdir -p /data && chmod 777 /data
 VOLUME ["/data"]
 EXPOSE 5080
 
