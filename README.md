@@ -1,3 +1,12 @@
+---
+title: NetGuard AI
+emoji: 🛡️
+colorFrom: indigo
+colorTo: blue
+sdk: docker
+app_port: 5080
+---
+
 # NetGuard AI - .NET backend
 
 ASP.NET Core MVC on .NET 10 (target framework `net10.0`). It serves your existing frontend from
