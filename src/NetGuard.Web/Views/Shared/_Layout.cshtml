@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - NetGuard AI</title>
+    <style>
+        body { margin: 0; background: #060d1f; color: #e8eefc; font-family: Inter, system-ui, sans-serif; }
+        .shell { max-width: 1080px; margin: 0 auto; padding: 28px 20px 60px; }
+        a { color: #7fb0ff; }
+        header.bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+        header.bar h1 { font-size: 20px; margin: 0; }
+        header.bar nav a { margin-left: 18px; text-decoration: none; }
+        table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1d2a45; vertical-align: top; }
+        th { color: #9fb3d9; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; }
+        .card { background: #0b1428; border: 1px solid #1d2a45; border-radius: 12px; padding: 18px; margin-bottom: 20px; }
+        .muted { color: #9fb3d9; }
+        .pill { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+        .pill.crit { background: #3a0d18; color: #ff8fa3; }
+        .pill.high { background: #3a1e08; color: #ffb27a; }
+        .pill.med { background: #37300a; color: #ffe07a; }
+        .pill.low { background: #0d2440; color: #8cc4ff; }
+        dl { display: grid; grid-template-columns: 180px 1fr; gap: 6px 12px; margin: 0; }
+        dt { color: #9fb3d9; }
+        dd { margin: 0; }
+        ul { margin: 0; padding-left: 18px; }
+    </style>
+</head>
+<body>
+    <div class="shell">
+        <header class="bar">
+            <h1>NetGuard AI - scan history</h1>
+            <nav>
+                <a href="/index.html">Scanner</a>
+                <a href="/Scans">History</a>
+            </nav>
+        </header>
+        @RenderBody()
+    </div>
+</body>
+</html>

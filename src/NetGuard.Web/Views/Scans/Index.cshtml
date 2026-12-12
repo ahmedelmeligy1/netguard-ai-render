@@ -1,0 +1,48 @@
+@model IEnumerable<NetGuard.Web.Data.Scan>
+@{
+    ViewData["Title"] = "Scan history";
+}
+
+@if (!Model.Any())
+{
+    <div class="card">
+        <p>No scans stored yet. Run one from <a href="/index.html">the scanner</a>.</p>
+    </div>
+}
+else
+{
+    <div class="card">
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Target</th>
+                    <th>Scanned (UTC)</th>
+                    <th>Hosts</th>
+                    <th>Services</th>
+                    <th>CVEs</th>
+                    <th>Risk</th>
+                    <th>ML label</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var scan in Model)
+                {
+                    var sevClass = scan.Risk.ToLowerInvariant();
+                    <tr>
+                        <td>@scan.Id</td>
+                        <td>@scan.Target</td>
+                        <td>@scan.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm")</td>
+                        <td>@scan.HostCount</td>
+                        <td>@scan.ServiceCount</td>
+                        <td>@scan.Vulnerabilities.Count</td>
+                        <td><span class="pill @sevClass">@scan.Risk</span></td>
+                        <td>@scan.MlLabel (@scan.MlConf.ToString("0.0")%)</td>
+                        <td><a href="/Scans/Details/@scan.Id">Details</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

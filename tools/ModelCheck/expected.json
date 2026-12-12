@@ -1,0 +1,266 @@
+{
+ "source": "sklearn LogisticRegression.predict_proba over the exported weights (TF-IDF transform in numpy: 1-2 grams, sublinear tf, idf, l2)",
+ "modelFeatures": 87799,
+ "cases": [
+  {
+   "cve": "CVE-2023-42629",
+   "text": "liferay portal and liferay dxp vulnerable to stored xss in the manage vocabulary page. stored cross-site scripting xss vulnerability in the manage vocabulary page in the asset categories admin web module before vernum from liferay portal vernum through vernum and liferay dxp vernum before update 88 allows remote attackers to inject arbitrary web script or html via a crafted payload injected into a vocabulary s description text field.",
+   "expectedLabel": "MEDIUM",
+   "expectedConfidence": 0.421561,
+   "expectedProbabilities": {
+    "CRITICAL": 0.407749,
+    "HIGH": 0.059186,
+    "LOW": 0.111504,
+    "MEDIUM": 0.421561
+   },
+   "datasetSeverity": "CRITICAL"
+  },
+  {
+   "cve": "CVE-2021-45685",
+   "text": "columnar read on uninitialized buffer may cause ub columnarreadext read typed vec . affected versions of this crate passes an uninitialized buffer to a user-provided read implementation columnarreadext read typed vec . arbitrary read implementations can read from the uninitialized buffer memory exposure and also can return incorrect number of bytes written to the buffer. reading from uninitialized memory produces undefined values that can quickly invoke undefined behavior.",
+   "expectedLabel": "CRITICAL",
+   "expectedConfidence": 0.742138,
+   "expectedProbabilities": {
+    "CRITICAL": 0.742138,
+    "HIGH": 0.130702,
+    "LOW": 0.054361,
+    "MEDIUM": 0.072799
+   },
+   "datasetSeverity": "CRITICAL"
+  },
+  {
+   "cve": "CVE-2025-47275",
+   "text": "brute force authentication tags of cookiestore sessions in auth0-php sdk. overview session cookies of applications using the auth0-php sdk configured with cookiestore have authentication tags that can be brute forced which may result in unauthorized access. am i affected you are affected by this vulnerability if you meet the following pre-conditions 1. applications using the auth0-php sdk or the following sdks that rely on the auth0-php sdk a. auth0/symfony b. auth0/laravel-auth0 c. auth0/wordpress 2. session storage configured with cookiestore. fix upgrade auth0/auth0-php to v8. vernum . as an additional precautionary measure we recommend rotating your cookie encryption keys. note that once updated any previous session cookies will be rejected. acknowledgement okta would like to thank f lix charette for discovering this vulnerability.",
+   "expectedLabel": "CRITICAL",
+   "expectedConfidence": 0.415183,
+   "expectedProbabilities": {
+    "CRITICAL": 0.415183,
+    "HIGH": 0.198336,
+    "LOW": 0.226997,
+    "MEDIUM": 0.159484
+   },
+   "datasetSeverity": "CRITICAL"
+  },
+  {
+   "cve": "",
+   "text": "malicious package in hw-trnasport-u2f. all versions of this package contained malware. the package was designed to find and exfiltrate cryptocurrency wallets. recommendation any computer that has this package installed or running should be considered fully compromised. all secrets and keys stored on that computer should be rotated immediately from a different computer. the package should be removed but as full control of the computer may have been given to an outside entity there is no guarantee that removing the package will remove all malicious software resulting from installing it.",
+   "expectedLabel": "HIGH",
+   "expectedConfidence": 0.503784,
+   "expectedProbabilities": {
+    "CRITICAL": 0.246152,
+    "HIGH": 0.503784,
+    "LOW": 0.12847,
+    "MEDIUM": 0.121594
+   },
+   "datasetSeverity": "CRITICAL"
+  },
+  {
+   "cve": "",
+   "text": "malicious package in leetlog. versions vernum and vernum of leetlog contain malicious code. the package adds an arbitrary hardcoded ssh key identified as hacker evilmachine to the system s authorized keys recommendation any computer that has this package installed or running should be considered fully compromised. all secrets and keys stored on that computer should be rotated immediately from a different computer. the package should be removed but as full control of the computer may have been given to an outside entity there is no guarantee that removing the package will remove all malicious software resulting from installing it.",
+   "expectedLabel": "HIGH",
+   "expectedConfidence": 0.378399,
+   "expectedProbabilities": {
+    "CRITICAL": 0.377146,
+    "HIGH": 0.378399,
+    "LOW": 0.117528,
+    "MEDIUM": 0.126927
+   },
+   "datasetSeverity": "CRITICAL"
+  },
+  {
+   "cve": "CVE-2026-26862",
+   "text": "clevertap web sdk is vulnerable to dom-based cross-site scripting xss via window.postmessage. clevertap web sdk version vernum and earlier is vulnerable to dom-based cross-site scripting xss via window.postmessage in the visual builder module. the origin validation in src/modules/visualbuilder/pagebuilder.js lines 56-60 uses the includes method to verify the originurl contains dashboard.clevertap.com which can be bypassed by an attacker using a crafted subdomain.",
+   "expectedLabel": "MEDIUM",
+   "expectedConfidence": 0.392652,
+   "expectedProbabilities": {
+    "CRITICAL": 0.095892,
+    "HIGH": 0.262861,
+    "LOW": 0.248595,
+    "MEDIUM": 0.392652
+   },
+   "datasetSeverity": "HIGH"
+  },
+  {
+   "cve": "CVE-2019-13126",
+   "text": "integer overflow or wraparound in nats server. an integer overflow in nats server before vernum allows a remote attacker to crash the server by sending a crafted request. specific go packages affected github.com/nats-io/nats-server/v2/server",
+   "expectedLabel": "HIGH",
+   "expectedConfidence": 0.628506,
+   "expectedProbabilities": {
+    "CRITICAL": 0.167545,
+    "HIGH": 0.628506,
+    "LOW": 0.022353,
+    "MEDIUM": 0.181596
+   },
+   "datasetSeverity": "HIGH"
+  },
+  {
+   "cve": "CVE-2023-47630",
+   "text": "attacker can cause kyverno user to unintentionally consume insecure image. an issue was found in kyverno that allowed an attacker to control the digest of images used by kyverno users. the issue would require the attacker to compromise the registry that the kyverno fetch their images from. the attacker could then return a vulnerable image to the the user and leverage that to further escalate their position. as such the attacker would need to know which images the kyverno user consumes and know of one of multiple exploitable vulnerabilities in previous digests of the images. alternatively if the attacker has compromised the registry they could craft a malicious image with a different digest with intentionally placed vulnerabilities and deliver the image to the user. an attacker was not be able to control other parameters of the image than the digest by exploiting this vulnerability. users pulling their images from trusted registries are not impacted by this vulnerability. there is no evidence of this being exploited in the wild. the issue has been patched in vernum . the vulnerability was found during an ongoing security audit of kyverno conducted by ada logics facilitated by ostif and funded by the cncf. members of the community have raised conc",
+   "expectedLabel": "HIGH",
+   "expectedConfidence": 0.322389,
+   "expectedProbabilities": {
+    "CRITICAL": 0.103658,
+    "HIGH": 0.322389,
+    "LOW": 0.319477,
+    "MEDIUM": 0.254476
+   },
+   "datasetSeverity": "HIGH"
+  },
+  {
+   "cve": "CVE-2026-41134",
+   "text": "kiota code generation literal injection. cve advisory cveid code generation literal injection in kiota summary kiota versions prior to vernum and vernum are affected by a code-generation literal injection vulnerability in multiple writer sinks for example serialization/deserialization keys path/query parameter mappings url template metadata enum/property metadata and default value emission . when malicious values from an openapi description are emitted into generated source without context-appropriate escaping an attacker can break out of string literals and inject additional code into generated clients. impact and preconditions this issue is only practically exploitable when 1. the openapi description used for generation is from an untrusted source or 2. a normally trusted openapi description has been compromised/tampered with . if you only generate from trusted integrity-protected api descriptions risk is significantly reduced. affected versions - affected all versions vernum vernum - fixed vernum vernum and later illustrative exploit example example openapi fragment malicious default value yaml openapi vernum",
+   "expectedLabel": "HIGH",
+   "expectedConfidence": 0.473408,
+   "expectedProbabilities": {
+    "CRITICAL": 0.268611,
+    "HIGH": 0.473408,
+    "LOW": 0.106972,
+    "MEDIUM": 0.15101
+   },
+   "datasetSeverity": "HIGH"
+  },
+  {
+   "cve": "CVE-2020-8163",
+   "text": "remote code execution via user-provided local names in actionview. the is a code injection vulnerability in versions of rails prior to vernum that would allow an attacker who controlled the locals argument of a render call to perform a rce.",
+   "expectedLabel": "CRITICAL",
+   "expectedConfidence": 0.744955,
+   "expectedProbabilities": {
+    "CRITICAL": 0.744955,
+    "HIGH": 0.205583,
+    "LOW": 0.020602,
+    "MEDIUM": 0.028859
+   },
+   "datasetSeverity": "HIGH"
+  },
+  {
+   "cve": "CVE-2026-62282",
+   "text": "opencve server-side request forgery ssrf in notifications. impact opencve contains a server-side request forgery ssrf vulnerability in the notification testing functionality for both webhook and slack integrations. an authenticated user with permission to configure notification channels can trigger test requests to arbitrary http s endpoints. insufficient validation of target destinations allows requests to be sent to hosts reachable from the opencve server including internal network resources localhost interfaces and cloud metadata services. successful exploitation could allow an attacker to interact with internal services that are not otherwise accessible from the internet and retrieve information from http-based services reachable by the opencve instance. patches the vulnerability has been fixed in opencve version vernum users should upgrade to version vernum or later. the fix introduces additional validation of user-supplied urls used by the notification testing functionality and prevents requests to localhost private network ranges link-local addresses cloud metadata services and other non-public destinations. workarounds users unable to upgrade should restrict outbound network access from opencve to trus",
+   "expectedLabel": "MEDIUM",
+   "expectedConfidence": 0.457646,
+   "expectedProbabilities": {
+    "CRITICAL": 0.13273,
+    "HIGH": 0.278616,
+    "LOW": 0.131008,
+    "MEDIUM": 0.457646
+   },
+   "datasetSeverity": "MEDIUM"
+  },
+  {
+   "cve": "CVE-2024-36106",
+   "text": "argo-cd authenticated users can enumerate clusters by name. impact it s possible for authenticated users to enumerate clusters by name by inspecting error messages it s also possible to enumerate the names of projects with project-scoped clusters if you know the names of the clusters. curl -k url -h authorization bearer token error permission denied clusters get default/ sub alice iat 2022-11-04t20 25 44z code 7 message permission denied clusters get default/ sub alice iat 2022-11-04t20 25 44z curl -k url -h authorization be",
+   "expectedLabel": "MEDIUM",
+   "expectedConfidence": 0.582603,
+   "expectedProbabilities": {
+    "CRITICAL": 0.065749,
+    "HIGH": 0.205521,
+    "LOW": 0.146126,
+    "MEDIUM": 0.582603
+   },
+   "datasetSeverity": "MEDIUM"
+  },
+  {
+   "cve": "CVE-2018-1000170",
+   "text": "cross-site scripting in jenkins core. a cross-site scripting vulnerability exists in jenkins vernum and older lts vernum and older in confirmationlist.jelly and stopbutton.jelly that allows attackers with job/configure and/or job/create permission to create an item name containing javascript that would be executed in another user s browser when that other user performs some ui actions.",
+   "expectedLabel": "MEDIUM",
+   "expectedConfidence": 0.868124,
+   "expectedProbabilities": {
+    "CRITICAL": 0.023883,
+    "HIGH": 0.058794,
+    "LOW": 0.049199,
+    "MEDIUM": 0.868124
+   },
+   "datasetSeverity": "MEDIUM"
+  },
+  {
+   "cve": "CVE-2019-19325",
+   "text": "reflected xss in silverstripe. silverstripe through vernum .x before vernum and vernum .x before vernum allows reflected xss on the login form and custom forms. silverstripe forms allow malicious html or javascript to be inserted through non-scalar formfield attributes which allows performing xss cross-site scripting on some forms built with user input request data . this can lead to phishing attempts to obtain a user amp 39 s credentials or other sensitive user input.",
+   "expectedLabel": "MEDIUM",
+   "expectedConfidence": 0.714894,
+   "expectedProbabilities": {
+    "CRITICAL": 0.051451,
+    "HIGH": 0.06611,
+    "LOW": 0.167545,
+    "MEDIUM": 0.714894
+   },
+   "datasetSeverity": "MEDIUM"
+  },
+  {
+   "cve": "CVE-2016-10932",
+   "text": "https mitm vulnerability due to lack of hostname verification. when used on windows platforms all versions of hyper prior to vernum did not perform hostname verification when making https requests. this allows an attacker to perform mitm attacks by preventing any valid ca-issued certificate even if there s a hostname mismatch. the problem was addressed by leveraging rust-openssl s built-in support for hostname verification.",
+   "expectedLabel": "HIGH",
+   "expectedConfidence": 0.373604,
+   "expectedProbabilities": {
+    "CRITICAL": 0.221285,
+    "HIGH": 0.373604,
+    "LOW": 0.077784,
+    "MEDIUM": 0.327326
+   },
+   "datasetSeverity": "MEDIUM"
+  },
+  {
+   "cve": "CVE-2026-24122",
+   "text": "cosign considered signatures valid with expired intermediate certificates when transparency log verification is skipped. summary when verifying artifact signatures using a certificate cosign first verifies the certificate chain using the leaf certificate s not before timestamp and later checks expiry of the leaf certificate using either a signed timestamp provided by the rekor transparency log or from a timestamp authority or using the current time. the root and all issuing certificates are assumed to be valid during the leaf certificate s validity. an issuing certificate with a validity that expires before the leaf certificate will be considered valid during verification even if the provided timestamp would mean the issuing certificate should be considered expired. impact no impact to users of the public sigstore infrastructure. this may affect private deployments with customized pkis. in practice this is unlikely to occur as cas should not be issuing certificates that outlive the validity of the ca and its parents. workarounds upgrade to the latest release or verify the certificate chain out of band. example to reproduce root ca certificate is valid from 12pm-2pm intermediate ca certificate is valid from 12 30pm-1 30pm leaf certificate is valid from 1pm-3pm - note t",
+   "expectedLabel": "LOW",
+   "expectedConfidence": 0.627619,
+   "expectedProbabilities": {
+    "CRITICAL": 0.055159,
+    "HIGH": 0.144038,
+    "LOW": 0.627619,
+    "MEDIUM": 0.173183
+   },
+   "datasetSeverity": "LOW"
+  },
+  {
+   "cve": "CVE-2025-14550",
+   "text": "django has inefficient algorithmic complexity. an issue was discovered in vernum before vernum vernum before vernum and vernum before vernum . asgirequest allows a remote attacker to cause a potential denial-of-service via a crafted request with multiple duplicate headers. earlier unsupported django series such as vernum .x vernum .x and vernum .x were not evaluated and may also be affected. django would like to thank jiyong yang for reporting this issue.",
+   "expectedLabel": "LOW",
+   "expectedConfidence": 0.776405,
+   "expectedProbabilities": {
+    "CRITICAL": 0.025356,
+    "HIGH": 0.093012,
+    "LOW": 0.776405,
+    "MEDIUM": 0.105227
+   },
+   "datasetSeverity": "LOW"
+  },
+  {
+   "cve": "",
+   "text": "creation of order credits was not validated by acl in admin orders. impact creation of order credits was not validated by acl in admin orders patches we recommend updating to the current version vernum . you can get the update to vernum regularly via the auto-updater or directly via the download overview. url shopware-6 workarounds for older versions of vernum vernum and vernum corresponding security measures are also available via a plugin. for the full range of functions we recommend updating to the latest shopware version. url",
+   "expectedLabel": "LOW",
+   "expectedConfidence": 0.341297,
+   "expectedProbabilities": {
+    "CRITICAL": 0.105175,
+    "HIGH": 0.248329,
+    "LOW": 0.341297,
+    "MEDIUM": 0.305199
+   },
+   "datasetSeverity": "LOW"
+  },
+  {
+   "cve": "CVE-2024-58263",
+   "text": "cosmwasm affected by arithmetic overflows. some mathematical operations in cosmwasm-std use wrapping math instead of panicking on overflow for very big numbers. this can lead to wrong calculations in contracts that use these operations. affected functions - uint 256 512 pow / int 256 512 pow - int 256 512 neg affected if overflow-checks true is not set - uint 64 128 pow / int 64 128 pow - int 64 128 neg",
+   "expectedLabel": "LOW",
+   "expectedConfidence": 0.546834,
+   "expectedProbabilities": {
+    "CRITICAL": 0.125847,
+    "HIGH": 0.181339,
+    "LOW": 0.546834,
+    "MEDIUM": 0.14598
+   },
+   "datasetSeverity": "LOW"
+  },
+  {
+   "cve": "CVE-2015-7561",
+   "text": "kubernetes in openshift3 access control misconfiguration. kubernetes in openshift3 allows remote authenticated users to use the private images of other users should they know the name of said image.",
+   "expectedLabel": "LOW",
+   "expectedConfidence": 0.574601,
+   "expectedProbabilities": {
+    "CRITICAL": 0.053616,
+    "HIGH": 0.110987,
+    "LOW": 0.574601,
+    "MEDIUM": 0.260795
+   },
+   "datasetSeverity": "LOW"
+  }
+ ]
+}

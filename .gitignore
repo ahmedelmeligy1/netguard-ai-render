@@ -1,0 +1,15 @@
+bin/
+obj/
+*.user
+.vs/
+
+# The SQLite database and its backups are local data, not source.
+*.db
+*.db-shm
+*.db-wal
+*.db.bak-*
+data/
+
+# Local overrides: connection strings, API keys, machine-specific paths.
+appsettings.Production.json
+appsettings.*.local.json

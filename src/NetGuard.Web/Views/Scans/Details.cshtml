@@ -1,0 +1,83 @@
+@model NetGuard.Web.Data.Scan
+@{
+    ViewData["Title"] = "Scan " + Model.Id;
+}
+
+<div class="card">
+    <h2>Scan #@Model.Id - @Model.Target</h2>
+    <dl>
+        <dt>Scanned</dt><dd>@Model.CreatedAtUtc.ToString("yyyy-MM-dd HH:mm:ss") UTC</dd>
+        <dt>Type</dt><dd>@Model.Type</dd>
+        <dt>Risk</dt><dd><span class="pill @Model.Risk.ToLowerInvariant()">@Model.Risk</span> (score @Model.RiskScore/100)</dd>
+        <dt>Severity</dt><dd>@Model.MlLabel at @Model.MlConf.ToString("0.0")% confidence</dd>
+        <dt>Classifier</dt><dd>@Model.Classifier</dd>
+        <dt>Discovery</dt><dd>@Model.Provider @(Model.Simulated ? "(simulated scan)" : "(live)")</dd>
+        <dt>Duration</dt><dd>@Model.Duration</dd>
+        <dt>Hosts / services / ports</dt><dd>@Model.HostCount / @Model.ServiceCount / @Model.PortCount</dd>
+    </dl>
+</div>
+
+<div class="card">
+    <h3>Hosts</h3>
+    <table>
+        <thead><tr><th>IP</th><th>Hostname</th><th>OS</th><th>Open ports</th></tr></thead>
+        <tbody>
+            @foreach (var host in Model.Hosts.OrderBy(item => item.Ip))
+            {
+                <tr>
+                    <td>@host.Ip</td>
+                    <td>@host.HostName</td>
+                    <td>@host.OperatingSystem</td>
+                    <td>@string.Join(", ", host.Ports.OrderBy(port => port.Port).Select(port => port.Port + "/" + port.Service + " " + port.Version))</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="card">
+    <h3>Vulnerabilities</h3>
+    @if (!Model.Vulnerabilities.Any())
+    {
+        <p class="muted">No CVE matched.</p>
+    }
+    else
+    {
+        var findings = Model.Vulnerabilities
+            .Select(item => new
+            {
+                Item = item,
+                Rank = NetGuard.Web.Ml.SeverityMap.ParseOrThrow(item.Severity, item.Cve)
+            })
+            .OrderByDescending(row => row.Rank)
+            .ThenByDescending(row => row.Item.Confidence)
+            .ToList();
+        <table>
+            <thead><tr><th>CVE</th><th>Host</th><th>Service</th><th>Severity</th><th>Confidence</th></tr></thead>
+            <tbody>
+                @foreach (var row in findings)
+                {
+                    <tr>
+                        <td><a href="https://nvd.nist.gov/vuln/detail/@row.Item.Cve" target="_blank" rel="noopener">@row.Item.Cve</a></td>
+                        <td>@row.Item.Host</td>
+                        <td>@row.Item.Service @row.Item.Version</td>
+                        <td>@row.Item.Severity</td>
+                        <td>@row.Item.Confidence.ToString("0.0")%</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>
+
+<div class="card">
+    <h3>Recommendations</h3>
+    <ul>
+        @foreach (var recommendation in Model.Recommendations.OrderBy(item => item.Position))
+        {
+            <li>@recommendation.Text</li>
+        }
+    </ul>
+</div>
+
+<p><a href="/Scans">Back to the history</a></p>

@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>NetGuard.Web</RootNamespace>
+    <AssemblyName>NetGuard.Web</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The only NuGet dependencies: EF Core with its SQL Server provider and the SQLite provider,
+         both pinned to the same 8.0.x line. SQLite is the fallback when no SQL Server answers. -->
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="8.0.34" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" Version="8.0.34" />
+  </ItemGroup>
+
+</Project>
